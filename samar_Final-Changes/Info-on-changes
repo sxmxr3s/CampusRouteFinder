@@ -15,7 +15,9 @@ Route :
 - changed get start and get destination logic
 
 RouteFinder :
-- nothing
+- bfs like traversal in the least stop to make the route edgeweighted
+- comment changes
+- from lists to queue
 
 RouteMap :
 - arraylists to queues (assignment feedback from prof)
