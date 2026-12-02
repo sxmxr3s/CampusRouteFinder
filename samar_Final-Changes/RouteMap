@@ -99,10 +99,19 @@ public class RouteMap {
 		Queue<Location> buildingList = new Queue<>();
 
 		for (int currentBuilding = 0; currentBuilding < locations.length; currentBuilding++) {
-			if (locations[currentBuilding] != null && 
-					locations[currentBuilding].getAccommodations().contains(accommodation)) {
-				buildingList.enqueue(locations[currentBuilding]);
-			}
+			if (locations[currentBuilding] != null) {
+	            boolean foundAccommodation = false;
+
+	            for (String currentAccommodation : locations[currentBuilding].getAccommodations()) {
+	                if (currentAccommodation.equalsIgnoreCase(accommodation)) {
+	                    foundAccommodation = true;
+	                }
+	            }
+
+	            if (foundAccommodation) {
+	                buildingList.enqueue(locations[currentBuilding]);
+	            }
+	        }
 		}
 		
 		return buildingList;
