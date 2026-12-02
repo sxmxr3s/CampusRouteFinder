@@ -8,8 +8,13 @@ Location :
 - added private fields for them.
 
 Route :
-- added method to estimate walking time from start to destination (simple)
+- added a method to estimate walking time from start to destination (simple)
 - changed up some doc comments
 
 RouteFinder :
 - nothing
+
+RouteMap :
+- arraylists to queues (assignment feedback from prof)
+- four methods for closest building, searching by category, name, and accommodations
+- comment chhanges
