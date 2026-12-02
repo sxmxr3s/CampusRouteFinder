@@ -1,24 +1,24 @@
 package teamAssignment;
 
-import java.util.List;
+import edu.princeton.cs.algs4.Queue;
 
 /**
- * This class contains the data of a Route such as list of locations, number of stops,
+ * This class contains the data of a Route such as queue of locations, number of stops,
  * and total distance.
  * 
  * @author angel + samar
  */
 public class Route {
-	private List<Location> locationList;
+	private Queue<Location> locationList;
 	private double totalDistance = 0;
 	
 	/**
-	 * Creates a Route with a list of locations, number of stops, and total distance.
+	 * Creates a Route with a queue of locations, number of stops, and total distance.
 	 * 
-	 * @param locationList List of locations on campus.
+	 * @param locationList Queue of locations on campus.
 	 * @param totalDistance The distance from starting position to destination in feet.
 	 */
-	public Route(List<Location> locationList, double totalDistance) {
+	public Route(Queue<Location> locationList, double totalDistance) {
 		this.locationList = locationList;
 		this.totalDistance = totalDistance;
 	}
@@ -35,11 +35,11 @@ public class Route {
 	}
 
 	/**
-	 * Returns the list of locations on the route.
+	 * Returns the queue of locations on the route.
 	 * 
 	 * @return The locationList.
 	 */
-	public List<Location> getLocationList() {
+	public Queue<Location> getLocationList() {
 		return locationList;
 	}
 
@@ -69,15 +69,25 @@ public class Route {
 	 * @return The first entry in locationList.
 	 */
 	public Location getStart() {
-		return locationList.get(0);
+		for (Location currentLocation : locationList) {
+			return currentLocation;
+		}
+		
+		return null;
 	}
-	
+
 	/**
 	 * Returns the destination on the route.
 	 * 
 	 * @return The last entry in locationList.
 	 */
 	public Location getDestination() {
-		return locationList.get(locationList.size() - 1);
+		Location lastLocation = null;
+
+		for (Location currentLocation : locationList) {
+			lastLocation = currentLocation;
+		}
+
+		return lastLocation;
 	}
 }
