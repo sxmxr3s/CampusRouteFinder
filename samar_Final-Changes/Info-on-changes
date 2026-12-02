@@ -10,6 +10,8 @@ Location :
 Route :
 - added a method to estimate walking time from start to destination (simple)
 - changed up some doc comments
+- changed to queue instead of list
+- changed get start and get destination logic
 
 RouteFinder :
 - nothing
