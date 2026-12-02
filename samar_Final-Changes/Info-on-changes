@@ -6,6 +6,7 @@ Location :
 - added overloaded constructor including building category, desc, and list of accommodations. 
 - added methods to get that information.
 - added private fields for them.
+- changed from list to queue
 
 Route :
 - added a method to estimate walking time from start to destination (simple)
