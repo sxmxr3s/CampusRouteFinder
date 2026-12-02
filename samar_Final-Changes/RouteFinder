@@ -1,11 +1,10 @@
 package teamAssignment;
 
-import java.util.ArrayList;
-import edu.princeton.cs.algs4.BreadthFirstPaths;
 import edu.princeton.cs.algs4.DijkstraUndirectedSP;
 import edu.princeton.cs.algs4.Edge;
 import edu.princeton.cs.algs4.EdgeWeightedGraph;
-import edu.princeton.cs.algs4.Graph;
+import edu.princeton.cs.algs4.Queue;
+import edu.princeton.cs.algs4.Stack;
 
 /**
  * This class contains the methods findShortest() which finds the route with the shortest
@@ -42,17 +41,17 @@ public class RouteFinder {
 			return null;
 		}
 		
-		ArrayList<Location> locationList = new ArrayList<Location>();
+		Queue<Location> locationList = new Queue<Location>();
 		int currentID = start;
 		double totalDistance = dUndirectedSP.distTo(destination);
 		
-		locationList.add(map.getLocation(start));
+		locationList.enqueue(map.getLocation(start));
 		
 		// Adding stops to the route.
 		for (Edge edge : dUndirectedSP.pathTo(destination)) {
 			int nextID = edge.other(currentID);
 
-			locationList.add(map.getLocation(nextID));
+			locationList.enqueue(map.getLocation(nextID));
 			currentID = nextID;
 		}
 		
@@ -68,30 +67,68 @@ public class RouteFinder {
 	 * @return Route with least number of stops.
 	 */
 	public Route leastStops(int start, int destination) {
-		Graph graph = map.getGraph();
-		BreadthFirstPaths bfs = new BreadthFirstPaths(graph, start);
-
-		// If there is a path to the destination.
-		if (!bfs.hasPathTo(destination)) {
-			return null;
-		}
+		EdgeWeightedGraph graph = map.getWeightedGraph();
 		
-		ArrayList<Location> locationList = new ArrayList<Location>();
-		double totalDistance = 0;
+		// Algorithm to complete BreadthFirstPath but return it as an EdgeWeightedGraph.
+		int[] previousBuilding = new int[graph.V()];
+		Queue<Integer> searchQueue = new Queue<Integer>();
+		boolean[] visitedBuildings = new boolean[graph.V()];
 
+		visitedBuildings[start] = true;
+		searchQueue.enqueue(start);
+		
+		// BreadthFirstPath traversal.
+		while (!searchQueue.isEmpty()) {
+			int currentID = searchQueue.dequeue();
+
+			for (Edge edge : graph.adj(currentID)) {
+				int nextID = edge.other(currentID);
+
+				if (!visitedBuildings[nextID]) {
+					visitedBuildings[nextID] = true;
+					previousBuilding[nextID] = currentID;
+					searchQueue.enqueue(nextID);
+				}
+			}
+		}
+			
+		// If destination does not exist.
+		if (!visitedBuildings[destination]) {
+		    return null;
+		}
+
+		Stack<Integer> path = new Stack<Integer>();
+		int currentID = destination;
+
+		// Reversing traversal.
+		while (currentID != start) {
+		    path.push(currentID);
+		    currentID = previousBuilding[currentID];
+		}
+
+		path.push(start);
+		
 		// Creating list of stops.
-		for (int id : bfs.pathTo(destination)) {
-			locationList.add(map.getLocation(id));
-		}
-		
-		// Calculating distance of path.
-		for (int i = 0; i < locationList.size() - 1; i++) {
-			int firstID = locationList.get(i).getID();
-			int secondID = locationList.get(i + 1).getID();
+		Queue<Location> locationList = new Queue<Location>();
 
-			totalDistance += map.getDistance(firstID, secondID);
-		}
-		
-		return new Route(locationList, totalDistance);
+	    while (!path.isEmpty()) {
+	        locationList.enqueue(map.getLocation(path.pop()));
+	    }
+
+	    double totalDistance = 0;
+
+	    // Calculating distance of path.
+	    Location previousLocation = null;
+
+	    for (Location currentLocation : locationList) {
+	        if (previousLocation != null) {
+	            totalDistance += map.getDistance(
+	                    previousLocation.getID(), currentLocation.getID());
+	        }
+
+	        previousLocation = currentLocation;
+	    }
+
+	    return new Route(locationList, totalDistance);
 	}
 }
