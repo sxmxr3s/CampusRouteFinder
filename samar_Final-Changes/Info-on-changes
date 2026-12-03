@@ -3,7 +3,7 @@ I'll list them so you know what was done for each class before you look over the
 P.S. I make sure to change/add the doc comments as I go so we don't worry about that later.
 
 Location :
-- added overloaded constructor including building category, desc, and list of accommodations. 
+- redid constructor including building category, desc, and list of accommodations. 
 - added methods to get that information.
 - added private fields for them.
 - changed from list to queue
