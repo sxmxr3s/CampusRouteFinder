@@ -12,7 +12,7 @@ public class Location {
 	private String name;
 	private String buildingCategory;
 	private String buildingDescription;
-	private Queue<String> buildingAccommodations;
+	private Queue<String> buildingAccommodations = new Queue<String>();
 	private int id = 0;
 	private int x = 0;
 	private int y = 0;
