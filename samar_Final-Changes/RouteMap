@@ -60,14 +60,17 @@ public class RouteMap {
 	 * @param buildingName Name searched for.
 	 * @return The location of the building.
 	 */
-	public Location searchingName(String buildingName) {
-		for (int currentBuilding = 0; currentBuilding < locations.length; currentBuilding++) {
-			if (locations[currentBuilding] != null && locations[currentBuilding].getName().equalsIgnoreCase(buildingName)) {
-				return locations[currentBuilding];
-			}
-		}
-		
-		return null;
+	public Queue<Location> searchingName(String buildingName) {
+	    Queue<Location> buildingList = new Queue<>();
+
+	    for (int currentBuilding = 0; currentBuilding < locations.length; currentBuilding++) {
+	        if (locations[currentBuilding] != null && 
+	        		locations[currentBuilding].getName().toLowerCase().contains(buildingName.toLowerCase())) {
+	            buildingList.enqueue(locations[currentBuilding]);
+	        }
+	    }
+
+	    return buildingList;
 	}
 	
 	/**
@@ -175,10 +178,8 @@ public class RouteMap {
 			    );
 			    
 			    if (distance < shortestDistance) {
-
 			        shortestDistance = distance;
 			        closestBuilding = locations[currentBuilding];
-
 			    }
 			}
 		}
