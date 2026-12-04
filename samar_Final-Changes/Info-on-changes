@@ -23,3 +23,9 @@ RouteMap :
 - arraylists to queues (assignment feedback from prof)
 - four methods for closest building, searching by category, name, and accommodations
 - comment chhanges
+
+CampusMapData
+- data about campus (so we have somewhing working)
+
+MapWindow
+- all gui stuff but is ordered with private helpers and comments
