@@ -1,0 +1,31 @@
+Added changes to the classes so that we can meet the scope requirement Professor Posch is asking for. 
+I'll list them so you know what was done for each class before you look over the code.
+P.S. I make sure to change/add the doc comments as I go so we don't worry about that later.
+
+Location :
+- redid constructor including building category, desc, and list of accommodations. 
+- added methods to get that information.
+- added private fields for them.
+- changed from list to queue
+
+Route :
+- added a method to estimate walking time from start to destination (simple)
+- changed up some doc comments
+- changed to queue instead of list
+- changed get start and get destination logic
+
+RouteFinder :
+- bfs like traversal in the least stop to make the route edgeweighted
+- comment changes
+- from lists to queue
+
+RouteMap :
+- arraylists to queues (assignment feedback from prof)
+- four methods for closest building, searching by category, name, and accommodations
+- comment chhanges
+
+CampusMapData
+- data about campus (so we have somewhing working)
+
+MapWindow
+- all gui stuff but is ordered with private helpers and comments
