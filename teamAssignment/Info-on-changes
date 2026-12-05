@@ -29,3 +29,35 @@ CampusMapData
 
 MapWindow
 - all gui stuff but is ordered with private helpers and comments
+
+-----------------------------------------------------------------
+
+Follow-up changes (angel):
+
+Project setup :
+- added .java extensions and moved the classes into the teamAssignment package
+- added algs4 to the build path and added a .gitignore
+- removed the old project_locationroute folder
+
+Location :
+- getAccommodations now returns a copy so the original data can't be changed
+- fixed doc comments
+
+Route :
+- updated doc comments (walking speed unit, number of stops)
+
+RouteMap :
+- getLocation(name) now returns -1 for an unknown name instead of crashing
+- renamed userXPostion/userYPostion to userXPosition/userYPosition
+- updated doc comments
+
+CampusMapData :
+- fixed "Description" typo
+
+MapWindow :
+- blank or spaces-only search now asks for a building name
+- fixed "Flips" typo
+- added missing doc comments
+
+CampusRouteFinderTest :
+- new tests for shortest route, fewest stops, searches, walking time, unknown names, and accommodations
