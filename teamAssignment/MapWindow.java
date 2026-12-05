@@ -1,4 +1,4 @@
-package teamAssignment;
+package angelUpdates;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -139,11 +139,11 @@ public class MapWindow extends JFrame {
 		
 		// Panel for starting location drop down.
 		JPanel startPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-		startPanel.setFont(new Font("Tahoma", Font.BOLD, 15));
+		startPanel.setFont(new Font("Tahoma", Font.BOLD, 10));
 		startPanel.setForeground(new Color(255, 255, 255));
 		startPanel.setBackground(new Color(172, 125, 151));
 		JLabel label_4 = new JLabel("Starting:");
-		label_4.setFont(new Font("Tahoma", Font.BOLD, 10));
+		label_4.setFont(new Font("Tahoma", Font.BOLD, 15));
 		startPanel.add(label_4);
 		startPanel.add(startBuilding);
 		actionBar.add(startPanel);
@@ -152,10 +152,10 @@ public class MapWindow extends JFrame {
 		// Panel for destination drop down.
 		JPanel destinationPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		destinationPanel.setForeground(new Color(255, 255, 255));
-		destinationPanel.setFont(new Font("Tahoma", Font.BOLD, 15));
+		destinationPanel.setFont(new Font("Tahoma", Font.BOLD, 10));
 		destinationPanel.setBackground(new Color(172, 125, 151));
 		JLabel label_3 = new JLabel("Destination:");
-		label_3.setFont(new Font("Tahoma", Font.BOLD, 10));
+		label_3.setFont(new Font("Tahoma", Font.BOLD, 15));
 		destinationPanel.add(label_3);
 		destinationPanel.add(destinationBuilding);
 		actionBar.add(destinationPanel);
@@ -186,10 +186,10 @@ public class MapWindow extends JFrame {
 		// Panel for category drop down and its search button.
 		JPanel categoryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		categoryPanel.setForeground(new Color(255, 255, 255));
-		categoryPanel.setFont(new Font("Tahoma", Font.BOLD, 15));
+		categoryPanel.setFont(new Font("Tahoma", Font.BOLD, 10));
 		categoryPanel.setBackground(new Color(172, 125, 151));
 		JLabel label_2 = new JLabel("Category:");
-		label_2.setFont(new Font("Tahoma", Font.BOLD, 10));
+		label_2.setFont(new Font("Tahoma", Font.BOLD, 15));
 		categoryPanel.add(label_2);
 		categoryPanel.add(buildingCategory);
 		actionBar.add(categoryPanel);
@@ -206,10 +206,10 @@ public class MapWindow extends JFrame {
 		// Panel for accommodations drop down and its search button.
 		JPanel accommodationPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		accommodationPanel.setBackground(new Color(172, 125, 151));
-		accommodationPanel.setFont(new Font("Tahoma", Font.BOLD, 15));
+		accommodationPanel.setFont(new Font("Tahoma", Font.BOLD, 10));
 		accommodationPanel.setForeground(new Color(255, 255, 255));
 		JLabel label_1 = new JLabel("Accommodation:");
-		label_1.setFont(new Font("Tahoma", Font.BOLD, 10));
+		label_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		accommodationPanel.add(label_1);
 		accommodationPanel.add(buildingAccommodation);
 		actionBar.add(accommodationPanel);
@@ -223,7 +223,7 @@ public class MapWindow extends JFrame {
 		// Panel for building search text box and its button.
 		JPanel nameSearchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		nameSearchPanel.setForeground(new Color(255, 255, 255));
-		nameSearchPanel.setFont(new Font("Tahoma", Font.BOLD, 15));
+		nameSearchPanel.setFont(new Font("Tahoma", Font.BOLD, 10));
 		nameSearchPanel.setBackground(new Color(172, 125, 151));
 		actionBar.add(nameSearchPanel);
 		JTextField buildingName = new JTextField();
@@ -231,7 +231,7 @@ public class MapWindow extends JFrame {
 		buildingName.setPreferredSize(new Dimension(250, 30));
 		buildingName.setMaximumSize(new Dimension(250, 30));
 		JLabel label = new JLabel("Search:");
-		label.setFont(new Font("Tahoma", Font.BOLD, 10));
+		label.setFont(new Font("Tahoma", Font.BOLD, 15));
 		nameSearchPanel.add(label);
 		nameSearchPanel.add(buildingName);
 		actionBarSeparator(actionBar, 2);
