@@ -164,32 +164,34 @@ public class RouteMap {
 	}
 	
 	/**
+	 * No longer used as it was not implemented.
+	 * 
 	 * Returns the closest building to the currently closest to the user.
 	 * 
-	 * @param userXPosition User's X coordinate.
-	 * @param userYPosition User's Y coordinate.
+	 * @param userXPostion User's X coordinate.
+	 * @param userYPostion User's Y coordinate.
 	 * @return Closest building to the user.
+	 *         public Location findBuildingClosest(int userXPostion, int userYPostion) { 
+	 *         		Location closestBuilding = null; double
+	 *         		shortestDistance = Double.MAX_VALUE;
+	 * 
+	 *         		for (int currentBuilding = 0; currentBuilding < locations.length;
+	 *         		currentBuilding++) { 
+	 *         			if (locations[currentBuilding] != null) {
+	 *         				double distance = Math.sqrt(
+	 *         				Math.pow(locations[currentBuilding].getX() - userXPostion, 2) +
+	 *          			Math.pow(locations[currentBuilding].getY() - userYPostion, 2));
+	 * 
+	 *         				if (distance < shortestDistance) { 
+	 *         					shortestDistance = distance;
+	 *         					closestBuilding = locations[currentBuilding]; 
+	 *         				} 
+	 *         			} 
+	 *         		}
+	 * 
+	 *         		return closestBuilding;
+	 *         }
 	 */
-	public Location findBuildingClosest(int userXPosition, int userYPosition) {
-		Location closestBuilding = null;
-		double shortestDistance = Double.MAX_VALUE;
-		
-		for (int currentBuilding = 0; currentBuilding < locations.length; currentBuilding++) {
-			if (locations[currentBuilding] != null) {
-			    double distance = Math.sqrt(
-			            Math.pow(locations[currentBuilding].getX() - userXPosition, 2) +
-			            Math.pow(locations[currentBuilding].getY() - userYPosition, 2)
-			    );
-			    
-			    if (distance < shortestDistance) {
-			        shortestDistance = distance;
-			        closestBuilding = locations[currentBuilding];
-			    }
-			}
-		}
-		
-		return closestBuilding;
-	}
 	
 	/**
 	 * Returns graph.
